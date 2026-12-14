@@ -1,5 +1,7 @@
 # ViewSnap
 
+[中文](#viewsnap) · [English](#english)
+
 用于将浏览器窗口或标签页内容调整为预设或自定义尺寸的扩展。免费，无需账号，不联网，不收集数据。
 
 ![ViewSnap 预览](assets/preview.png)
@@ -56,5 +58,67 @@ python3 scripts/package.py
 产物输出至 `dist/`。
 
 ## 许可证
+
+[MIT](LICENSE)
+
+---
+
+## English
+
+ViewSnap is a browser extension that resizes the browser window or the page viewport to preset or custom sizes. It is free, requires no account, makes no network requests, and collects no data.
+
+### Features
+
+- **Two size modes**: resize by the outer window frame, or by the page content (viewport) size; content mode automatically excludes toolbars and window borders, accurate to the pixel
+- **Presets**: desktop, tablet and phone presets ship by default; add, rename, change device icons and drag to reorder in the settings page
+- **Custom sizes**: enter any width and height in the popup and apply directly
+- **Auto-centering**: after resizing, the window is centered in the work area of its current display
+- **Light and dark themes**: the popup and settings page follow the system theme or can be set manually, with a purple accent color
+- **Theme-aware toolbar icon**: drawn in Edge's own line-icon style, dark gray on light toolbars and white on dark toolbars
+- **Bilingual interface**: English and Chinese, following your system language
+
+### Install
+
+#### Extension store (recommended)
+
+A link will be provided here once ViewSnap is published on the Microsoft Edge Add-ons store.
+
+#### Manual install (Edge / Chrome)
+
+1. Download `viewsnap.zip` from Releases and extract it to a fixed folder (do not delete or move the folder after installing)
+2. Open `edge://extensions` in Edge, or `chrome://extensions` in Chrome
+3. Turn on Developer mode, click "Load unpacked", and select the extracted `viewsnap` folder
+4. Click the puzzle-piece icon in the toolbar and pin ViewSnap
+
+### Usage
+
+- Click the toolbar icon to open the panel, switch between "Window frame / Page content" at the top, and click a preset to resize; the preset matching the current size is highlighted
+- Click the sliders icon in the top-right of the panel to open the settings page (new tab) for the default mode, appearance and preset management
+- Content mode measures the page area in the current tab; on system pages such as Edge settings or the new tab page it cannot measure, so it estimates from the last measured frame size — using content mode once on a regular web page makes it accurate
+- Content size is calculated at 100% page zoom; sizes beyond the screen or below the system minimum width are limited by the system
+
+### Permissions and privacy
+
+| Permission | Purpose |
+| --- | --- |
+| `storage` | Save presets and settings |
+| `activeTab` + `scripting` | Measure the current tab's content width and height when you click (reads only two numbers, never page content) |
+| `offscreen` | Detect the light/dark theme to keep the toolbar icon color in sync |
+
+ViewSnap makes no network requests, collects no data, requires no account, and includes no analytics.
+
+### Development
+
+Pure Manifest V3 with no build step; after editing, click Reload on the extensions page.
+
+Package the store zip (manifest at the root, runtime files only):
+
+```bash
+python3 scripts/package.py
+```
+
+Output goes to `dist/`.
+
+### License
 
 [MIT](LICENSE)
