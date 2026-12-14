@@ -19,7 +19,7 @@
 
 ### 扩展商店（推荐）
 
-上架 Microsoft Edge 加载项商店后，将在此处提供链接。
+[在 Microsoft Edge 加载项商店获取 ViewSnap](https://microsoftedge.microsoft.com/addons/detail/viewsnap/npbeacbnoblecbhcnbampccchodddllp)
 
 ### 手动安装（Edge / Chrome）
 
@@ -81,7 +81,7 @@ ViewSnap is a browser extension that resizes the browser window or the page view
 
 #### Extension store (recommended)
 
-A link will be provided here once ViewSnap is published on the Microsoft Edge Add-ons store.
+[Get ViewSnap on the Microsoft Edge Add-ons store](https://microsoftedge.microsoft.com/addons/detail/viewsnap/npbeacbnoblecbhcnbampccchodddllp)
 
 #### Manual install (Edge / Chrome)
 
