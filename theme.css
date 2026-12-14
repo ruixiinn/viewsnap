@@ -1,0 +1,84 @@
+/* Light / dark variables. data-theme="auto" follows the system (Edge) scheme.
+   Accent color is fixed purple. */
+:root {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-hover: #f3f3f3;
+  --text: #1b1b1b;
+  --muted: #767676;
+  --border: #e2e2e2;
+  --accent: #7c3aed;
+  --accent-text: #ffffff;
+  --accent-soft: #f0eafd;
+  --danger: #c42b1c;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #202020;
+  --surface: #2b2b2b;
+  --surface-hover: #333333;
+  --text: #f2f2f2;
+  --muted: #a3a3a3;
+  --border: #3d3d3d;
+  --accent: #a78bfa;
+  --accent-text: #241243;
+  --accent-soft: #352a52;
+  --danger: #f1707b;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg: #202020;
+    --surface: #2b2b2b;
+    --surface-hover: #333333;
+    --text: #f2f2f2;
+    --muted: #a3a3a3;
+    --border: #3d3d3d;
+    --accent: #a78bfa;
+    --accent-text: #241243;
+    --accent-soft: #352a52;
+    --danger: #f1707b;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+input, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--accent); }
+
+/* Segmented control, Edge-settings style */
+.segmented {
+  display: flex;
+  padding: 2px;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.segmented button {
+  flex: 1;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.segmented button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}

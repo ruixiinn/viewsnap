@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>ViewSnap</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span id="logo"></span>
+    <div class="titles">
+      <h1>ViewSnap</h1>
+    </div>
+    <button id="settings" class="icon-btn" type="button" title="设置"></button>
+  </header>
+  <p id="current">当前尺寸 —</p>
+
+  <div class="segmented" id="mode" role="tablist">
+    <button type="button" data-mode="outer">窗口外框</button>
+    <button type="button" data-mode="viewport">标签页内容</button>
+  </div>
+
+  <div id="presets" class="grid"></div>
+
+  <div class="custom">
+    <input id="width" type="number" min="200" max="10000" placeholder="宽" aria-label="宽度">
+    <span>×</span>
+    <input id="height" type="number" min="200" max="10000" placeholder="高" aria-label="高度">
+    <button id="apply" class="primary" type="button">调整</button>
+  </div>
+
+  <p id="msg" role="status"></p>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>ViewSnap 设置</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <header>
+    <span id="logo"></span>
+    <div>
+      <h1>ViewSnap</h1>
+      <p>预设、模式与外观设置，修改后立即生效。</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>默认尺寸模式</h2>
+    <div class="row">
+      <div>
+        <p class="label">弹窗默认使用的尺寸模式</p>
+        <p class="hint">窗口外框指整个浏览器窗口的尺寸；标签页内容指网页区域（视口）的尺寸，不包含工具栏与窗口边框。</p>
+      </div>
+      <div class="segmented" id="mode">
+        <button type="button" data-mode="outer">窗口外框</button>
+        <button type="button" data-mode="viewport">标签页内容</button>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <p class="label">外观</p>
+        <p class="hint">选择「跟随系统」时，界面将随 Edge 的深浅色主题自动切换，工具栏图标颜色同步更新。</p>
+      </div>
+      <div class="segmented" id="theme">
+        <button type="button" data-theme="auto">跟随系统</button>
+        <button type="button" data-theme="light">浅色</button>
+        <button type="button" data-theme="dark">深色</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>预设尺寸</h2>
+    <div id="preset-list"></div>
+
+    <form id="add-form">
+      <input id="add-name" type="text" maxlength="24" placeholder="名称（选填）" aria-label="名称">
+      <input id="add-w" type="number" min="200" max="10000" placeholder="宽" aria-label="宽度" required>
+      <span class="times">×</span>
+      <input id="add-h" type="number" min="200" max="10000" placeholder="高" aria-label="高度" required>
+      <select id="add-type" aria-label="设备类型">
+        <option value="auto">图标：自动</option>
+        <option value="desktop">桌面</option>
+        <option value="laptop">笔记本</option>
+        <option value="tablet">平板</option>
+        <option value="phone">手机</option>
+        <option value="window">窗口</option>
+      </select>
+      <button class="primary" type="submit">添加预设</button>
+    </form>
+    <p id="msg" role="status"></p>
+
+  </section>
+
+  <section>
+    <h2>说明</h2>
+    <div class="notes-card">
+      <ul class="notes">
+        <li>在 Edge 设置页、新标签页等系统页面中无法测量内容尺寸，扩展将依据上次测量的边框尺寸进行估算；在普通网页中使用一次内容模式后即可获得准确结果。</li>
+        <li>超出屏幕范围或小于系统最小宽度的尺寸将被 Windows 限制。</li>
+      </ul>
+      <div class="reset-row">
+        <p class="hint">可将预设恢复为默认配置。</p>
+        <button id="reset" class="ghost" type="button">恢复默认预设</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="common.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
