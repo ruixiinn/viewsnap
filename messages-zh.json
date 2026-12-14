@@ -1,0 +1,203 @@
+{
+  "appName": {
+    "message": "ViewSnap"
+  },
+  "appDescription": {
+    "message": "将浏览器窗口或标签页内容调整为预设尺寸的工具。"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "currentSize": {
+    "message": "当前尺寸 —"
+  },
+  "modeOuter": {
+    "message": "窗口外框"
+  },
+  "modeViewport": {
+    "message": "标签页内容"
+  },
+  "width": {
+    "message": "宽"
+  },
+  "height": {
+    "message": "高"
+  },
+  "widthLabel": {
+    "message": "宽度"
+  },
+  "heightLabel": {
+    "message": "高度"
+  },
+  "apply": {
+    "message": "调整"
+  },
+  "currentSizes": {
+    "message": "外框尺寸 $1 · 内容尺寸 $2"
+  },
+  "cannotMeasure": {
+    "message": "无法测量"
+  },
+  "presetTitle": {
+    "message": "$1 $2（$3）"
+  },
+  "modeOuterShort": {
+    "message": "外框"
+  },
+  "modeViewportShort": {
+    "message": "内容"
+  },
+  "noTab": {
+    "message": "未能获取当前标签页。"
+  },
+  "resizing": {
+    "message": "正在调整…"
+  },
+  "cannotMeasurePage": {
+    "message": "当前页面不支持测量内容尺寸，请先在普通网页中使用内容模式。"
+  },
+  "resizeFailed": {
+    "message": "调整失败：$1。"
+  },
+  "unknownError": {
+    "message": "未知错误"
+  },
+  "resizedApprox": {
+    "message": "已根据上次测量的边框尺寸进行调整，内容尺寸约为 $1。"
+  },
+  "resizedViewport": {
+    "message": "内容尺寸已调整为 $1。"
+  },
+  "resizedOuter": {
+    "message": "外框尺寸已调整为 $1。"
+  },
+  "invalidSize": {
+    "message": "请输入 200 至 10000 之间的宽度和高度。"
+  },
+  "optionsTitle": {
+    "message": "ViewSnap 设置"
+  },
+  "optionsSubtitle": {
+    "message": "预设、模式与外观设置，修改后立即生效。"
+  },
+  "defaultModeHeading": {
+    "message": "默认尺寸模式"
+  },
+  "defaultModeLabel": {
+    "message": "弹窗默认使用的尺寸模式"
+  },
+  "defaultModeHint": {
+    "message": "窗口外框指整个浏览器窗口的尺寸；标签页内容指网页区域（视口）的尺寸，不包含工具栏与窗口边框。"
+  },
+  "appearance": {
+    "message": "外观"
+  },
+  "appearanceHint": {
+    "message": "选择「跟随系统」时，界面将随 Edge 的深浅色主题自动切换，工具栏图标颜色同步更新。"
+  },
+  "themeAuto": {
+    "message": "跟随系统"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "presetsHeading": {
+    "message": "预设尺寸"
+  },
+  "nameOptional": {
+    "message": "名称（选填）"
+  },
+  "nameLabel": {
+    "message": "名称"
+  },
+  "deviceType": {
+    "message": "设备类型"
+  },
+  "iconAuto": {
+    "message": "图标：自动"
+  },
+  "addPreset": {
+    "message": "添加预设"
+  },
+  "notesHeading": {
+    "message": "说明"
+  },
+  "noteMeasure": {
+    "message": "在 Edge 设置页、新标签页等系统页面中无法测量内容尺寸，扩展将依据上次测量的边框尺寸进行估算；在普通网页中使用一次内容模式后即可获得准确结果。"
+  },
+  "noteLimit": {
+    "message": "超出屏幕范围或小于系统最小宽度的尺寸将被 Windows 限制。"
+  },
+  "resetHint": {
+    "message": "可将预设恢复为默认配置。"
+  },
+  "resetPresets": {
+    "message": "恢复默认预设"
+  },
+  "typeDesktop": {
+    "message": "桌面"
+  },
+  "typeLaptop": {
+    "message": "笔记本"
+  },
+  "typeTablet": {
+    "message": "平板"
+  },
+  "typePhone": {
+    "message": "手机"
+  },
+  "typeWindow": {
+    "message": "窗口"
+  },
+  "presetComputer": {
+    "message": "电脑"
+  },
+  "presetTablet": {
+    "message": "平板"
+  },
+  "presetPhone": {
+    "message": "手机"
+  },
+  "custom": {
+    "message": "自定义"
+  },
+  "dragToReorder": {
+    "message": "拖动以调整顺序"
+  },
+  "presetName": {
+    "message": "预设名称"
+  },
+  "saved": {
+    "message": "设置已保存。"
+  },
+  "deviceIcon": {
+    "message": "设备图标"
+  },
+  "deletePreset": {
+    "message": "删除 $1"
+  },
+  "keepOnePreset": {
+    "message": "至少需要保留一个预设。"
+  },
+  "deletedPreset": {
+    "message": "已删除预设 $1。"
+  },
+  "orderSaved": {
+    "message": "预设顺序已保存。"
+  },
+  "presetExists": {
+    "message": "预设 $1 已存在于列表中。"
+  },
+  "presetAdded": {
+    "message": "已添加预设：$1。"
+  },
+  "resetConfirm": {
+    "message": "确定要恢复默认预设吗？自定义预设将被清除。"
+  },
+  "resetDone": {
+    "message": "已恢复默认预设。"
+  }
+}

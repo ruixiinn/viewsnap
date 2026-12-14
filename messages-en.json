@@ -1,0 +1,203 @@
+{
+  "appName": {
+    "message": "ViewSnap"
+  },
+  "appDescription": {
+    "message": "Resize the browser window or the page viewport to preset sizes."
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "currentSize": {
+    "message": "Current size —"
+  },
+  "modeOuter": {
+    "message": "Window frame"
+  },
+  "modeViewport": {
+    "message": "Page content"
+  },
+  "width": {
+    "message": "W"
+  },
+  "height": {
+    "message": "H"
+  },
+  "widthLabel": {
+    "message": "Width"
+  },
+  "heightLabel": {
+    "message": "Height"
+  },
+  "apply": {
+    "message": "Resize"
+  },
+  "currentSizes": {
+    "message": "Frame $1 · Content $2"
+  },
+  "cannotMeasure": {
+    "message": "not measurable"
+  },
+  "presetTitle": {
+    "message": "$1 $2 ($3)"
+  },
+  "modeOuterShort": {
+    "message": "frame"
+  },
+  "modeViewportShort": {
+    "message": "content"
+  },
+  "noTab": {
+    "message": "Could not get the current tab."
+  },
+  "resizing": {
+    "message": "Resizing…"
+  },
+  "cannotMeasurePage": {
+    "message": "The current page does not support measuring the content size. Use content mode on a regular web page first."
+  },
+  "resizeFailed": {
+    "message": "Resize failed: $1."
+  },
+  "unknownError": {
+    "message": "unknown error"
+  },
+  "resizedApprox": {
+    "message": "Resized using the last measured frame size; content size is approximately $1."
+  },
+  "resizedViewport": {
+    "message": "Content size set to $1."
+  },
+  "resizedOuter": {
+    "message": "Frame size set to $1."
+  },
+  "invalidSize": {
+    "message": "Enter a width and height between 200 and 10000."
+  },
+  "optionsTitle": {
+    "message": "ViewSnap Settings"
+  },
+  "optionsSubtitle": {
+    "message": "Presets, mode and appearance. Changes take effect immediately."
+  },
+  "defaultModeHeading": {
+    "message": "Default size mode"
+  },
+  "defaultModeLabel": {
+    "message": "Size mode used by default in the popup"
+  },
+  "defaultModeHint": {
+    "message": "Window frame is the size of the whole browser window. Page content is the size of the web page area (viewport), excluding toolbars and window borders."
+  },
+  "appearance": {
+    "message": "Appearance"
+  },
+  "appearanceHint": {
+    "message": "With “Follow system”, the interface follows Edge's light or dark theme, and the toolbar icon color updates to match."
+  },
+  "themeAuto": {
+    "message": "Follow system"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "presetsHeading": {
+    "message": "Preset sizes"
+  },
+  "nameOptional": {
+    "message": "Name (optional)"
+  },
+  "nameLabel": {
+    "message": "Name"
+  },
+  "deviceType": {
+    "message": "Device type"
+  },
+  "iconAuto": {
+    "message": "Icon: Auto"
+  },
+  "addPreset": {
+    "message": "Add preset"
+  },
+  "notesHeading": {
+    "message": "Notes"
+  },
+  "noteMeasure": {
+    "message": "On system pages such as Edge settings or the new tab page, the content size cannot be measured, so the extension estimates it from the last measured frame size. Using content mode once on a regular web page makes it accurate."
+  },
+  "noteLimit": {
+    "message": "Sizes beyond the screen or below the system minimum width are limited by Windows."
+  },
+  "resetHint": {
+    "message": "Restore the presets to the default configuration."
+  },
+  "resetPresets": {
+    "message": "Restore default presets"
+  },
+  "typeDesktop": {
+    "message": "Desktop"
+  },
+  "typeLaptop": {
+    "message": "Laptop"
+  },
+  "typeTablet": {
+    "message": "Tablet"
+  },
+  "typePhone": {
+    "message": "Phone"
+  },
+  "typeWindow": {
+    "message": "Window"
+  },
+  "presetComputer": {
+    "message": "Computer"
+  },
+  "presetTablet": {
+    "message": "Tablet"
+  },
+  "presetPhone": {
+    "message": "Phone"
+  },
+  "custom": {
+    "message": "Custom"
+  },
+  "dragToReorder": {
+    "message": "Drag to reorder"
+  },
+  "presetName": {
+    "message": "Preset name"
+  },
+  "saved": {
+    "message": "Settings saved."
+  },
+  "deviceIcon": {
+    "message": "Device icon"
+  },
+  "deletePreset": {
+    "message": "Delete $1"
+  },
+  "keepOnePreset": {
+    "message": "At least one preset must remain."
+  },
+  "deletedPreset": {
+    "message": "Deleted preset $1."
+  },
+  "orderSaved": {
+    "message": "Preset order saved."
+  },
+  "presetExists": {
+    "message": "Preset $1 is already in the list."
+  },
+  "presetAdded": {
+    "message": "Added preset: $1."
+  },
+  "resetConfirm": {
+    "message": "Restore the default presets? Custom presets will be removed."
+  },
+  "resetDone": {
+    "message": "Default presets restored."
+  }
+}
