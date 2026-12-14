@@ -15,8 +15,8 @@ function say(text, isError = false) {
 
 function renderCurrent() {
   const outer = currentOuter ? `${currentOuter[0]} × ${currentOuter[1]}` : "—";
-  const inner = currentInner ? `${currentInner[0]} × ${currentInner[1]}` : "无法测量";
-  $("current").textContent = `外框尺寸 ${outer} · 内容尺寸 ${inner}`;
+  const inner = currentInner ? `${currentInner[0]} × ${currentInner[1]}` : t("cannotMeasure");
+  $("current").textContent = t("currentSizes", [outer, inner]);
 }
 
 function renderMode() {
@@ -34,7 +34,7 @@ function renderPresets() {
     btn.type = "button";
     btn.className = "preset";
     if (cur && cur[0] === p.w && cur[1] === p.h) btn.classList.add("active");
-    btn.title = `${p.name} ${p.w} × ${p.h}（${mode === "viewport" ? "内容" : "外框"}）`;
+    btn.title = t("presetTitle", [p.name, `${p.w} × ${p.h}`, t(mode === "viewport" ? "modeViewportShort" : "modeOuterShort")]);
     btn.innerHTML =
       iconSvg(p.type, 24) +
       `<span class="size">${p.w} × ${p.h}</span>` +
@@ -71,12 +71,12 @@ async function refreshCurrent() {
 async function apply(w, h) {
   if (busy) return;
   if (tabId == null) {
-    say("未能获取当前标签页。", true);
+    say(t("noTab"), true);
     return;
   }
   busy = true;
   $("apply").disabled = true;
-  say("正在调整…");
+  say(t("resizing"));
   try {
     const workArea = {
       left: screen.availLeft || 0,
@@ -87,21 +87,21 @@ async function apply(w, h) {
     const res = await chrome.runtime.sendMessage({ type: "apply", mode, w, h, tabId, workArea });
     if (!res || !res.ok) {
       if (res && res.error === "cannot-measure") {
-        say("当前页面不支持测量内容尺寸，请先在普通网页中使用内容模式。", true);
+        say(t("cannotMeasurePage"), true);
       } else {
-        say("调整失败：" + ((res && res.error) || "未知错误") + "。", true);
+        say(t("resizeFailed", [(res && res.error) || t("unknownError")]), true);
       }
     } else if (mode === "viewport") {
       say(
         res.approx
-          ? `已根据上次测量的边框尺寸进行调整，内容尺寸约为 ${w} × ${h}。`
-          : `内容尺寸已调整为 ${res.inner ? res.inner.join(" × ") : w + " × " + h}。`
+          ? t("resizedApprox", [`${w} × ${h}`])
+          : t("resizedViewport", [res.inner ? res.inner.join(" × ") : w + " × " + h])
       );
     } else {
-      say(`外框尺寸已调整为 ${res.outer.join(" × ")}。`);
+      say(t("resizedOuter", [res.outer.join(" × ")]));
     }
   } catch (e) {
-    say("调整失败：" + e.message + "。", true);
+    say(t("resizeFailed", [e.message]), true);
   } finally {
     busy = false;
     $("apply").disabled = false;
@@ -122,7 +122,7 @@ $("apply").addEventListener("click", () => {
   const w = parseInt($("width").value, 10);
   const h = parseInt($("height").value, 10);
   if (!validSize(w, h)) {
-    say("请输入 200 至 10000 之间的宽度和高度。", true);
+    say(t("invalidSize"), true);
     return;
   }
   saveSettings({ lastCustom: [w, h] });
@@ -140,6 +140,7 @@ $("settings").addEventListener("click", () => {
 });
 
 (async () => {
+  applyI18n();
   $("logo").innerHTML = iconSvg("window", 26);
   $("settings").innerHTML = iconSvg("sliders", 20);
 

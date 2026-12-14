@@ -28,7 +28,7 @@ function renderPresets() {
     row.dataset.index = i;
     const handle = document.createElement("span");
     handle.className = "drag-handle";
-    handle.title = "拖动以调整顺序";
+    handle.title = t("dragToReorder");
     handle.innerHTML = iconSvg("grip", 18);
     handle.addEventListener("mousedown", () => { row.draggable = true; });
 
@@ -40,12 +40,12 @@ function renderPresets() {
     name.className = "p-name";
     name.value = p.name;
     name.maxLength = 24;
-    name.title = "预设名称";
+    name.title = t("presetName");
     name.addEventListener("change", () => {
-      p.name = name.value.trim() || TYPE_LABELS[p.type];
+      p.name = name.value.trim() || typeLabels()[p.type];
       name.value = p.name;
       persistPresets();
-      say("设置已保存。");
+      say(t("saved"));
     });
 
     const size = document.createElement("span");
@@ -53,8 +53,8 @@ function renderPresets() {
     size.textContent = `${p.w} × ${p.h}`;
 
     const type = document.createElement("select");
-    type.title = "设备图标";
-    for (const [value, label] of Object.entries(TYPE_LABELS)) {
+    type.title = t("deviceIcon");
+    for (const [value, label] of Object.entries(typeLabels())) {
       const opt = document.createElement("option");
       opt.value = value;
       opt.textContent = label;
@@ -65,23 +65,23 @@ function renderPresets() {
       p.type = type.value;
       icon.innerHTML = iconSvg(p.type, 24);
       persistPresets();
-      say("设置已保存。");
+      say(t("saved"));
     });
 
     const del = document.createElement("button");
     del.type = "button";
     del.className = "del";
     del.textContent = "×";
-    del.title = `删除 ${p.w} × ${p.h}`;
+    del.title = t("deletePreset", [`${p.w} × ${p.h}`]);
     del.addEventListener("click", () => {
       if (settings.presets.length <= 1) {
-        say("至少需要保留一个预设。", true);
+        say(t("keepOnePreset"), true);
         return;
       }
       settings.presets.splice(i, 1);
       persistPresets();
       renderPresets();
-      say(`已删除预设 ${p.w} × ${p.h}。`);
+      say(t("deletedPreset", [`${p.w} × ${p.h}`]));
     });
 
     row.append(handle, icon, name, size, type, del);
@@ -130,7 +130,7 @@ function enableDragSort(list) {
         settings.presets.splice(target, 0, moved);
         persistPresets();
         renderPresets();
-        say("预设顺序已保存。");
+        say(t("orderSaved"));
       }
       dragIndex = null;
     });
@@ -159,34 +159,35 @@ $("add-form").addEventListener("submit", (e) => {
   const w = parseInt($("add-w").value, 10);
   const h = parseInt($("add-h").value, 10);
   if (!validSize(w, h)) {
-    say("请输入 200 至 10000 之间的宽度和高度。", true);
+    say(t("invalidSize"), true);
     return;
   }
   if (settings.presets.some((p) => p.w === w && p.h === h)) {
-    say(`预设 ${w} × ${h} 已存在于列表中。`, true);
+    say(t("presetExists", [`${w} × ${h}`]), true);
     return;
   }
   const typeSel = $("add-type").value;
   const type = typeSel === "auto" ? guessType(w, h) : typeSel;
-  const name = $("add-name").value.trim() || TYPE_LABELS[type];
+  const name = $("add-name").value.trim() || typeLabels()[type];
   settings.presets.push({ name, w, h, type });
   persistPresets();
   renderPresets();
   $("add-name").value = "";
   $("add-w").value = "";
   $("add-h").value = "";
-  say(`已添加预设：${name} ${w} × ${h}。`);
+  say(t("presetAdded", [`${name} ${w} × ${h}`]));
 });
 
 $("reset").addEventListener("click", () => {
-  if (!confirm("确定要恢复默认预设吗？自定义预设将被清除。")) return;
-  settings.presets = DEFAULT_PRESETS.map((p) => ({ ...p }));
+  if (!confirm(t("resetConfirm"))) return;
+  settings.presets = defaultPresets();
   persistPresets();
   renderPresets();
-  say("已恢复默认预设。");
+  say(t("resetDone"));
 });
 
 (async () => {
+  applyI18n();
   $("logo").innerHTML = iconSvg("window", 34);
   settings = await loadSettings();
   applyTheme(settings.theme);
